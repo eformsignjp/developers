@@ -278,13 +278,14 @@ ygments_style = "stata-dark"
 html_theme_options = {
     "source_url": 'https://www.eformsign.com/jp/index.html',
     "source_icon": "C:\Docbook\eformsignkr.github.io\docs\_static\favicon.png",
-    "banner_text": '<a href="https://www.eformsign.com/jp/index.html">eformsignへ移動</a>'
+    # "banner_text": '<a href="https://www.eformsign.com/jp/index.html">eformsignへ移動</a>'
 }
 
 
 
 # html_logo = "C:\docbook\eformsignkr.github.io\images\\eformsign_guide_logo1.png"
-html_logo = "/Users/jihoshin/Desktop/project/eformsign_manual/eformsignjp/developers/images/eformsign_guide_logo1.png"
+#html_logo = "/Users/jihoshin/Desktop/project/eformsign_manual/eformsignjp/developers/images/eformsign_guide_logo1.png"
+html_logo = "images/eformsign_API_guide_logo.png"
 
 #html_logo = "C:\docbook\eformsignkr.github.io\images\\forcs_b.png"
 

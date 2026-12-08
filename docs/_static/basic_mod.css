@@ -52,11 +52,11 @@
   --fontColor: #252630;
   --linkColor: #2980b9;
   --mainBackgroundColor: white;
-  --mainNavColor: #3889ce;
+  --mainNavColor: #0E73C3;
   --notificationBannerColor: #176bb0;
   --searchHighlightColor: #fff150;
   --sidebarColor: white;
-  --navbarHeight: 4rem;
+  --navbarHeight: 5rem;
 }
 :root[data-mode=darkest] {
   --mainBackgroundColor: black;
@@ -216,7 +216,7 @@ div#top_nav nav h1 a {
   color: white;
 }
 div#top_nav nav h1 img {
-  height: 1.3rem;
+  height: 2.5rem;
   width: auto;
 }
 div#top_nav nav p#toggle_sidebar {

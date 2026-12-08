@@ -50,27 +50,20 @@ APIキーの作成および秘密鍵の確認
     APIキーは代表管理者のみ発行することができます。代表管理者でない場合は、代表管理者にご確認ください。
 
 
-1. eformsignに代表管理者としてログインし、メニューツリーから **[コネクト] >[ API/Webhook]** に移動します。 
+1. メニューから **[コネクト] > [API/Webhook]** をクリックして移動し、**APIキーの作成** ボタンをクリックします。
 
-    .. image:: resources/apikey1.png
+    .. image:: resources/apikey-menu.png
         :width: 700
         :alt: コネクト > API/Webhook メニューの位置
 
 
-2. **[APIキー]** タブを選択し、**APIキーの作成** ボタンをクリックします。 
+2. **APIキーの作成** ポップアップ画面に **エイリアス** と **アプリケーション名** を入力します。
 
-    .. image:: resources/apikey2.png
-        :width: 700
-        :alt: 「APIキー登録」ボタン
-
-
-3. **APIキーの作成** ポップアップ画面にエイリアスとアプリケーション名を入力し、**保存** ボタンをクリックします。
-
-    .. image:: resources/apikey3.PNG
-        :width: 700
+    .. image:: resources/apikeyauth_1.png
+        :width: 400
         :alt: 「APIキーの作成」ポップアップ画面
 
-4. **検証タイプ**\ を選択し、保存します。
+3. **検証タイプ**\ を選択し、保存します。
 
 .. note:: 
     
@@ -78,7 +71,7 @@ APIキーの作成および秘密鍵の確認
 
    - **Bearer Token**\ : 事前に設定した値をもとに検証を行う方式です。
 
-    .. image:: resources/apikeyauth1.PNG
+    .. image:: resources/apikeyauth1_1.png
         :width: 300
         :alt: 「APIキーの作成」ポップアップ1
 
@@ -99,7 +92,7 @@ APIキーの作成および秘密鍵の確認
 
    - **Basic Authentication**\ : IDとパスワードをもとに検証を行う方式です。
 
-    .. image:: resources/apikeyauth2.PNG
+    .. image:: resources/apikeyauth2_1.png
         :width: 300
         :alt: 「APIキーの作成」ポップアップ2
 
@@ -124,13 +117,13 @@ APIキーの作成および秘密鍵の確認
 
 
 
-5. 作成されたキーリストから **キーを表示** ボタンをクリックすると、APIキーと秘密鍵を確認することができます。
+4. 作成されたキーリストから **キーを表示** ボタンをクリックすると、APIキーと秘密鍵を確認することができます。
 
-    .. image:: resources/apikey4.png
+    .. image:: resources/apikey4_1.png
         :width: 700
         :alt: 「APIキーを表示」ボタンの位置
 
-    .. image:: resources/apikey5.png
+    .. image:: resources/apikey5_1.png
         :width: 700
         :alt: APIキーと秘密鍵の確認
 
@@ -165,8 +158,6 @@ eformsign_signatureは非対称キー方式と楕円曲線暗号化(Elliptic cur
 
 
 署名の生成方法については、Java、JavaScript (Node.js)、Python、PHPと言語ごとにご説明します。
-
-署名の作成方法については、Java、Python、PHPの各言語に分けて説明します。
 
 Java
 -------
@@ -472,7 +463,7 @@ C# (.NET)
 API提供リスト
 ======================
 
-eformsign APIは、署名を作成するためのAPIと文書の作成・処理のためのAPI、メンバーおよびグループ管理のためのAPIの3つのAPIで構成されています。
+eformsign APIは、トークンの発行と更新のAPI、文書の作成と処理のAPI、テンプレート管理のAPI、メンバーとグループ管理のAPI、会社印管理のAPIで構成されています。
 
 
 .. _access_token_api:
@@ -571,43 +562,60 @@ Access Token APIに関するより詳しい説明は
 現在提供中の `文書API <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document>`_\ は以下のとおりです。
 
 
+``POST``: `文書の新規作成_内部受信者 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents>`_\  - 会社のメンバーがテンプレートから文書を1件作成します。
 
-``POST``: `文書の新規作成_内部受信者 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents>`_\ 
+``POST``: `文書の新規作成_外部受信者 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-external>`_\  - 会社のメンバーではないユーザーが文書を1件作成します。
+(参考： **テンプレート設定 > ワークフロー設定**\ の開始ステップのプロパティで **URLで文書作成を許可**\ にチェックが入っているテンプレートのみ使用できます。)
 
-``POST``: `文書の新規作成_外部受信者 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-external>`_\ 
+``POST``: `文書の一括作成 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-forms-mass_documents%3Ftemplate_id%3D-form_id>`_\  - 会社のメンバーのアカウントで、1つのテンプレートから文書を複数件一括作成します。
+
+``POST``: `文書の一括作成_複数テンプレート <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-forms%2Fmass_multi_documents>`_\  - メンバーのアカウントで、複数のテンプレートから文書を一括作成するAPIです。
+
+``POST``: `文書の再依頼 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-document_id-re_request_outsider>`_\  - 受信者に依頼済みの文書を再度依頼するAPIです。
+
+``GET``: `文書情報の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID>`_\  - 特定の文書の一般情報、詳細情報、履歴、進行状況などを照会します。
+
+``GET``: `文書ファイルのダウンロード_文書PDFおよび監査証跡証明書 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID-download_files>`_\  - 文書ファイルおよび監査証跡証明書ファイルをPDF形式でダウンロードします。
+
+``GET``: `添付ファイルのダウンロード <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID-download_attach_files>`_\  - 文書に添付されたファイルをダウンロードします。
+
+``GET``: `文書リストの照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents>`_\  - 文書トレイの文書リストを照会し、各文書の一般情報、詳細情報、履歴、進行状況などを確認できるAPIです。
+
+``POST``: `文書リストの照会(POST) <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-list-documents>`_\  - 文書トレイの文書リストを照会し、各文書の一般情報、詳細情報、履歴、進行状況などを確認できるAPIです。
+
+``DELETE``: `文書の削除 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/delete-api-documents>`_\  - 文書を削除するAPIです。
+
+``DELETE``: `文書の無効化 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-cancel>`_\  - 文書を無効化するAPIです。
+
+``POST``: `利用状況の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-companies-COMPANY_ID-use_status>`_\  - 期間(年/月)ごとの利用状況を照会するAPIです。
+
+``POST``: `内部受信者の差戻し <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-document-DOCUMENT_ID-decline>`_\  - 文書を差戻し、前の状態に戻すAPIです。
+
+``POST``: `外部受信者の差戻し <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-document-DOCUMENT_ID-external_decline>`_\  - 文書を差戻し、前の状態に戻すAPIです。
+
+``POST``: `PDF圧縮API <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-optimize>`_\  - PDFファイルをリクエストする際、ファイルを圧縮するAPIです。
+
+``POST``: `文書コンポーネント情報の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-documents-DOCUMENT_ID-document_component>`_\  - 文書で使用されているコンポーネントリストの情報を照会するAPIです。
 
 
-
-``GET``: `文書情報の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID>`_\
-
-``GET``: `文書ファイルのダウンロード_文書PDFおよび監査証跡証明書 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID-download_files>`_\
-
-``GET``: `添付ファイルのダウンロード <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID-download_attach_files>`_\ 
-
-``GET``: `文書リストの照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents>`_\ 
-
-``POST``: `文書リストの照会(POST) <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-list-documents>`_\ 
-
-``DELETE``: `文書の削除 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/delete-api-documents>`_\ 
-
-``DELETE``: `文書の無効化 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-cancel>`_\ 
-
-``POST``: `外部受信者に対する再依頼 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-document_id-re_request_outsider>`_\ 
+------------------------
 
 
-``POST``: `文書の一括生成 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-forms-mass_documents%3Ftemplate_id%3D-form_id>`_\
+テンプレート管理のAPI
+---------------------------------------------
 
-``POST``: `文書の一括作成_複数テンプレート <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-forms%2Fmass_multi_documents>`_\  
+APIを使用してテンプレートを管理することができます。
 
-``POST``: `利用状況の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-companies-COMPANY_ID-use_status>`_\  
 
-``POST``: `内部受信者の差戻し <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-document-DOCUMENT_ID-decline>`_\  
+``GET``: `作成可能なテンプレートリストの照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/templates/get-api-forms>`_\  - 会社のメンバー情報を含むAccess Tokenで、作成可能なテンプレートのリストを照会するAPIです。
 
-``POST``: `外部受信者の差戻し <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-document-DOCUMENT_ID-external_decline>`_\  
+``GET``: `単一テンプレート情報の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/templates/get-api-forms-form_id>`_\  - 内部メンバーが作成可能なテンプレートの情報を照会するAPIです。
 
-``GET``: `作成可能なテンプレートリストの照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-forms>`_\  
+``GET``: `テンプレートイメージのダウンロード <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/templates/get-api-template_image-template_image_id>`_\  - テンプレートのイメージをダウンロードするAPIです。
 
-``DELETE``: `テンプレートの削除 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/delete-forms>`_\  
+``PATCH``: `テンプレートの修正・作成権限の修正 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/templates/patch-api-forms-form_id-permissions>`_\  - テンプレートに対するメンバーの権限を修正するAPIです。
+
+``DELETE``: `テンプレートの削除 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/templates/delete-forms>`_\  - テンプレートを削除するAPIです。
 
 
 ------------------------
@@ -636,30 +644,51 @@ APIを使用してメンバーとグループを管理することができま�
 ~~~~~~~~~~~~~~~~~~~
 
 
-``GET``: `メンバーリストの照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/get-api-members>`_\   
+``GET``: `メンバーリストの照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/get-api-members>`_\  - 会社に所属するメンバーのリストを照会します。削除されたメンバーを除き、アクティブ、非アクティブ、退会したメンバーの情報を含むリストを照会できます。
 
-``PATCH``: `メンバー修正 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/patch-api-members-member_id>`_\  
+``PATCH``: `メンバー修正 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/patch-api-members-member_id>`_\  - 会社のメンバー情報を修正します。
 
-``DELETE``: `メンバー削除 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/delete-api-members-member_id>`_\  
+``DELETE``: `メンバー削除 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/delete-api-members-member_id>`_\  - 会社からメンバーを削除します。該当メンバーのeformsignアカウントは削除されず、会社からのみ退会となります。
 
 
 グループ管理 API
 ~~~~~~~~~~~~~~~~~~~
 
 
-``GET``: `グループリストの照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/get-api-groups>`_\  
+``GET``: `グループリストの照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/get-api-groups>`_\  - 会社のグループリストを照会します。
 
-``POST``: `グループ追加 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/post-api-groups>`_\  
+``POST``: `グループ追加 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/post-api-groups>`_\  - 会社に新しいグループを追加します。
 
-``PATCH``: `グループ修正 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/patch-api-groups>`_\  
+``PATCH``: `グループ修正 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/patch-api-groups>`_\  - 会社のグループ情報を修正します。
 
-``DELETE``: `グループ削除 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/delete-api-groups>`_\  
+``DELETE``: `グループ削除 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/delete-api-groups>`_\  - 会社のグループを削除します。
 
 
 
 .. note:: 
 
     各eformsign APIについての詳しい説明は `こちら <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/>`__\ をご覧ください。
+
+
+------------------------
+
+
+会社印管理のAPI
+---------------------------------------------
+
+APIを使用して会社印を管理することができます。
+
+
+``GET``: `会社印情報の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/company%20stamps/get-api-company_stamp-STAMP_ID>`_\  - 会社印の情報を照会するAPIです。
+
+``GET``: `会社印リストの照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/company%20stamps/get-api-company_stamp>`_\  - 会社印のリストを照会するAPIです。
+
+``POST``: `会社印の追加 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/company%20stamps/post-api-company_stamp>`_\  - 会社印管理に会社印を追加するAPIです。
+
+``PATCH``: `会社印の修正 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/company%20stamps/patch-api-company_stamp-STAMP_ID>`_\  - 会社印管理に登録された会社印を修正するAPIです。
+
+``DELETE``: `会社印の削除 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/company%20stamps/delete-api-company_stamp-STAMP_ID>`_\  - 会社印管理の会社印を削除するAPIです。
+
 
 
 
@@ -847,7 +876,7 @@ APIステータスコードは、以下の通りです。
 
 
 ユーザータイプ(user_type)
--------------------------
+------------------------------------
 
 .. list-table:: 
    :widths: 20 15 55
@@ -856,24 +885,24 @@ APIステータスコードは、以下の通りです。
    * - Type
      - Code
      - 説明
-   * - 内部受信者
+   * - メンバー
      - 01
-     - 会社に所属する内部メンバーの場合
-   * - 外部受信者
+     - 会社の内部メンバーの場合
+   * - 外部ユーザー
      - 02
-     - 会社に所属しない外部メンバーの場合
+     - 会社の内部メンバーではない外部ユーザーの場合
 
 ..
-    ==============  ===============  ===================================
-    Type             Code             설명
-    ==============  ===============  ===================================
-    内部受信者       01                会社に所属する内部メンバーの場合
-    外部受信者       02                会社に所属しない外部メンバーの場合
-    ==============  ===============  ===================================
+    ================  ========  ================================================
+    Type              Code      説明
+    ================  ========  ================================================
+    メンバー          01        会社の内部メンバーの場合
+    外部ユーザー      02        会社の内部メンバーではない外部ユーザーの場合
+    ================  ========  ================================================
 
 
-ステップタイプ
---------------
+ステップタイプ(step_type)
+------------------------------------
 
 .. list-table:: 
    :widths: 20 15 55
@@ -908,22 +937,22 @@ APIステータスコードは、以下の通りです。
      - 閲覧者
 
 ..
-    ===========  ===============  ===================================
-    Type         Code             説明
-    ===========  ===============  ===================================
-    Start         00               開始ステップ
-    Complete      01               完了ステップ
-    Approval      02               決裁ステップ(旧)
-    External      03               外部受信者ステップ(旧)
-    Accept        04               内部受信者ステップ(旧)
-    Participant   05               参加者
-    Reviewer      06               検討者
-    Viewer        07               閲覧者
-    ===========  ===============  ===================================
+    ===============  ========  ==========================
+    Type             Code      説明
+    ===============  ========  ==========================
+    Start            00        開始ステップ
+    Complete         01        完了ステップ
+    Approval         02        決裁ステップ(旧)
+    External         03        外部受信者ステップ(旧)
+    Accept           04        内部受信者ステップ(旧)
+    Participant      05        参加者
+    Reviewer         06        検討者
+    Viewer           07        閲覧者
+    ===============  ========  ==========================
 
 
 文書の現在のステータスタイプ (current_status.status_type)
------------------------------------------------------------------
+--------------------------------------------------------------------------------------
 
 .. list-table:: 
    :widths: 30 15 55
@@ -959,6 +988,36 @@ APIステータスコードは、以下の通りです。
    * - doc_request_reject
      - 045
      - 文書の差戻し依頼
+   * - doc_request_approval
+     - 010
+     - 文書の決裁依頼
+   * - doc_accept_approval
+     - 012
+     - 文書の決裁承認
+   * - doc_reject_approval
+     - 011
+     - 文書の決裁差戻し
+   * - doc_cancel
+     - 013
+     - 文書の決裁キャンセル
+   * - doc_request_reception
+     - 020
+     - 内部受信者に依頼
+   * - doc_accept_reception
+     - 022
+     - 内部受信者の承認
+   * - doc_reject_reception
+     - 021
+     - 内部受信者の差戻し
+   * - doc_request_outsider
+     - 030
+     - 外部受信者に依頼
+   * - doc_accept_outsider
+     - 032
+     - 外部受信者の承認
+   * - doc_reject_outsider
+     - 031
+     - 外部受信者の差戻し
    * - doc_request_participant
      - 060
      - 参加者に依頼
@@ -979,29 +1038,39 @@ APIステータスコードは、以下の通りです。
      - 検討者の差戻し
 
 ..
-    ==========================  ===============  ================================================
-    Type                         Code             説明
-    ==========================  ===============  ================================================
-    doc_tempsave                 001              下書き保存 (作成者が下書きとして保存した状態)
-    doc_create                   002              文書の作成
-    doc_complete                 003              文書の完了
-    doc_update                   043              文書の修正
-    doc_request_delete           047              文書の削除依頼
-    doc_delete                   049              文書の削除
-    doc_request_revoke           040              文書の無効化依頼
-    doc_revoke                   042              文書の無効化
-    doc_request_reject           045              文書の差戻し依頼
-    doc_request_participant      060              参加者に依頼
-    doc_accept_participant       062              参加者の承認
-    doc_reject_participant       061              参加者の差戻し
-    doc_request_reviewer         070              検討者に依頼
-    doc_accept_reviewer          072              検討者の承認 
-    doc_reject_reviewer          071              検討者の差戻し
-    ==========================  ===============  ================================================
+    ===========================  ========  =================================================
+    Type                         Code      説明
+    ===========================  ========  =================================================
+    doc_tempsave                 001       下書き保存 (作成者が下書きとして保存した状態)
+    doc_create                   002       文書の作成
+    doc_complete                 003       文書の完了
+    doc_update                   043       文書の修正
+    doc_request_delete           047       文書の削除依頼
+    doc_delete                   049       文書の削除
+    doc_request_revoke           040       文書の無効化依頼
+    doc_revoke                   042       文書の無効化
+    doc_request_reject           045       文書の差戻し依頼
+    doc_request_approval         010       文書の決裁依頼
+    doc_accept_approval          012       文書の決裁承認
+    doc_reject_approval          011       文書の決裁差戻し
+    doc_cancel                   013       文書の決裁キャンセル
+    doc_request_reception        020       内部受信者に依頼
+    doc_accept_reception         022       内部受信者の承認
+    doc_reject_reception         021       内部受信者の差戻し
+    doc_request_outsider         030       外部受信者に依頼
+    doc_accept_outsider          032       外部受信者の承認
+    doc_reject_outsider          031       外部受信者の差戻し
+    doc_request_participant      060       参加者に依頼
+    doc_accept_participant       062       参加者の承認
+    doc_reject_participant       061       参加者の差戻し
+    doc_request_reviewer         070       検討者に依頼
+    doc_accept_reviewer          072       検討者の承認
+    doc_reject_reviewer          071       検討者の差戻し
+    ===========================  ========  =================================================
 
 
 文書の次のステータスタイプ(next_status.status_type)
-------------------------------------------------------
+----------------------------------------------------------------------------
 
 .. list-table:: 
    :widths: 20 15 75
@@ -1012,43 +1081,42 @@ APIステータスコードは、以下の通りです。
      - 説明
    * - 下書き保存
      - 00
-     - 開始ステップで下書きとして保存した状態
+     - 開始ステップで下書きとして保存された文書の状態
    * - 進行中
      - 01
-     - 決裁依頼、外部受信者に依頼、閲覧、内部受信者に依頼
+     - 文書への参加または検討が依頼された状態
    * - 修正中
      - 02
-     - 文書の修正中 (内部受信者、作成者)
+     - 文書の修正中 (メンバー、作成者)
    * - 完了
      - 03
-     - 文書が完了した状態
+     - 文書が最終的に完了した状態
    * - 差戻し
      - 04
-     - 決済の差戻し、内部受信者の差戻し、外部受信者の差戻し
+     - 参加者/検討者が文書を差戻した状態
    * - 無効化
      - 05
      - 文書が無効化された状態
    * - 無効化依頼
      - 06
-     - 内部受信者のステップ
+     - 文書の無効化が依頼された状態
 
 ..
-    ===========  ===============  ==========================================================
-    Type          Code             説明
-    ===========  ===============  ==========================================================
-    下書き保存     00               開始ステップで下書きとして保存した状態
-    進行中　       01               決裁依頼、外部受信者に依頼、閲覧、内部受信者に依頼
-    修正中　       02               文書の修正中 (内部受信者、作成者)
-    完了           03               文書が完了した状態
-    差戻し         04               決済の差戻し、内部受信者の差戻し、外部受信者の差戻し
-    無効化         05               文書が無効化された状態
-    無効化依頼     06               内部受信者のステップ
-    ===========  ===============  ==========================================================
-
+    ==============  ========  ==================================================
+    Type            Code      説明
+    ==============  ========  ==================================================
+    下書き保存      00        開始ステップで下書きとして保存された文書の状態
+    進行中          01        文書への参加または検討が依頼された状態
+    修正中          02        文書の修正中 (メンバー、作成者)
+    完了            03        文書が最終的に完了した状態
+    差戻し          04        参加者/検討者が文書を差戻した状態
+    無効化          05        文書が無効化された状態
+    無効化依頼      06        文書の無効化が依頼された状態
+    ==============  ========  ==================================================
 
 
 アクションタイプ(action_type)
-------------------------------
+------------------------------------------
 
 .. list-table:: 
    :widths: 30 15 45
@@ -1065,7 +1133,7 @@ APIステータスコードは、以下の通りです。
      - 文書の生成
    * - doc_complete
      - 003
-     - 文書の完了
+     - 文書の最終完了
    * - doc_request_approval
      - 010
      - 決裁の依頼
@@ -1113,7 +1181,7 @@ APIステータスコードは、以下の通りです。
      - 無効化の依頼
    * - doc_refuse_revoke
      - 041
-     - 無効化依頼の依頼拒否
+     - 無効化依頼の拒否
    * - doc_revoke
      - 042
      - 無効化
@@ -1165,7 +1233,7 @@ APIステータスコードは、以下の通りです。
    * - doc_reject_reviewer
      - 071
      - 検討者の差戻し
-   * - doc_request_reviewer
+   * - doc_accept_reviewer
      - 072
      - 検討者の承認
    * - doc_rerequest_reviewer
@@ -1174,53 +1242,75 @@ APIステータスコードは、以下の通りです。
    * - doc_open_review
      - 074
      - 検討者の閲覧(外部受信者)
+   * - doc_request_reader
+     - 075
+     - 閲覧者に依頼
+   * - doc_read
+     - 076
+     - 閲覧者の閲覧
+   * - doc_rerequest_reader
+     - 077
+     - 閲覧者に再依頼
+   * - doc_inperson_start
+     - 090
+     - 対面署名の開始
+   * - doc_inperson_tempsave
+     - 091
+     - 対面署名の下書き保存
+   * - doc_inperson_complete
+     - 092
+     - 対面署名の完了
 
 ..
-    ==========================  ===============  ===================================
-    Type                         Code             説明
-    ==========================  ===============  ===================================
-    doc_tempsave                 001              文書の下書き保存
-    doc_create                   002              文書の生成
-    doc_complete                 003              文書の完了
-    doc_request_approval         010              決裁の依頼
-    doc_reject_approval          011              決裁の差戻し
-    doc_accept_approval          012              決裁の承認
-    doc_cancel                   013              決裁依頼のキャンセル
-    doc_request_reception        020              内部受信者に依頼
-    doc_reject_reception         021              内部受信者の差戻し
-    doc_accept_reception         022              内部受信者の承認
-    doc_accept_tempsave          023              内部受信者の下書き保存
-    doc_request_outsider         030              外部受信者に依頼
-    doc_reject_outsider          031              外部受信者の差戻し
-    doc_accept_outsider          032              外部受信者の承認
-    doc_rerequest_outsider       033              外部受信者に再依頼
-    doc_open_outsider            034              外部受信者の閲覧
-    doc_outsider_tempsave        035              外部受信者の下書き保存
-    doc_request_revoke           040              無効化の依頼
-    doc_refuse_revoke            041              無効化依頼の依頼拒否
-    doc_revoke                   042              無効化
-    doc_update                   043              文書の修正
-    doc_cancel_update            044              文書修正のキャンセル
-    doc_request_reject           045              文書差戻しの依頼
-    doc_refuse_reject            046              文書差戻し依頼の拒否
-    doc_request_delete           047              文書削除の依頼
-    doc_refuse_delete            048              文書削除依頼の拒否
-    doc_delete                   049              文書の削除
-    doc_complete_send_pdf        050              完了文書をPDFファイルで送信
-    doc_transfer                 051              文書の移管
-    doc_request_participant      060              参加者に依頼
-    doc_reject_participant       061              参加者の差戻し
-    doc_accept_participant       062              参加者の承認
-    doc_rerequest_participant    063              参加者に再依頼(外部受信者)
-    doc_open_participant         064              参加者の閲覧(外部受信者)
-    doc_request_reviewer         070              検討者に依頼
-    doc_reject_reviewer          071              検討者の差戻し
-    doc_request_reviewer         072              検討者の承認
-    doc_rerequest_reviewer       073              検討者に再依頼(外部受信者)
-    doc_open_review              074              検討者の閲覧(外部受信者)
-    ==========================  ===============  ===================================
-
-
+    =============================  ========  ===============================
+    Type                           Code      説明
+    =============================  ========  ===============================
+    doc_tempsave                   001       文書の下書き保存
+    doc_create                     002       文書の生成
+    doc_complete                   003       文書の最終完了
+    doc_request_approval           010       決裁の依頼
+    doc_reject_approval            011       決裁の差戻し
+    doc_accept_approval            012       決裁の承認
+    doc_cancel                     013       決裁依頼のキャンセル
+    doc_request_reception          020       内部受信者に依頼
+    doc_reject_reception           021       内部受信者の差戻し
+    doc_accept_reception           022       内部受信者の承認
+    doc_accept_tempsave            023       内部受信者の下書き保存
+    doc_request_outsider           030       外部受信者に依頼
+    doc_reject_outsider            031       外部受信者の差戻し
+    doc_accept_outsider            032       外部受信者の承認
+    doc_rerequest_outsider         033       外部受信者に再依頼
+    doc_open_outsider              034       外部受信者の閲覧
+    doc_outsider_tempsave          035       外部受信者の下書き保存
+    doc_request_revoke             040       無効化の依頼
+    doc_refuse_revoke              041       無効化依頼の拒否
+    doc_revoke                     042       無効化
+    doc_update                     043       文書の修正
+    doc_cancel_update              044       文書修正のキャンセル
+    doc_request_reject             045       文書差戻しの依頼
+    doc_refuse_reject              046       文書差戻し依頼の拒否
+    doc_request_delete             047       文書削除の依頼
+    doc_refuse_delete              048       文書削除依頼の拒否
+    doc_delete                     049       文書の削除
+    doc_complete_send_pdf          050       完了文書をPDFファイルで送信
+    doc_transfer                   051       文書の移管
+    doc_request_participant        060       参加者に依頼
+    doc_reject_participant         061       参加者の差戻し
+    doc_accept_participant         062       参加者の承認
+    doc_rerequest_participant      063       参加者に再依頼(外部受信者)
+    doc_open_participant           064       参加者の閲覧(外部受信者)
+    doc_request_reviewer           070       検討者に依頼
+    doc_reject_reviewer            071       検討者の差戻し
+    doc_accept_reviewer            072       検討者の承認
+    doc_rerequest_reviewer         073       検討者に再依頼(外部受信者)
+    doc_open_review                074       検討者の閲覧(外部受信者)
+    doc_request_reader             075       閲覧者に依頼
+    doc_read                       076       閲覧者の閲覧
+    doc_rerequest_reader           077       閲覧者に再依頼
+    doc_inperson_start             090       対面署名の開始
+    doc_inperson_tempsave          091       対面署名の下書き保存
+    doc_inperson_complete          092       対面署名の完了
+    =============================  ========  ===============================
 
 
 

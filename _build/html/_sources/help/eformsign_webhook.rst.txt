@@ -3,7 +3,7 @@
 ------------------------------
 eformsign Webhookの使い方
 ------------------------------
-
+     
 eformsignでイベントが発生した場合、そのイベント情報をユーザーのシステム/サービスに通知する機能です。Webhookを設定すると、ユーザーのWebhook endpointにそのイベント情報をHTTP POST形式で通知します。
 
 .. tip:: 
@@ -20,28 +20,21 @@ eformsignでイベントが発生した場合、そのイベント情報をユ�
 Webhookの作成 
 --------------------
 
-1. eformsignに代表管理者としてログインし、左側のメニューから **コネクト > [API/Webhook]** ページに移動します。 
+1. メニューから **[コネクト] > [API/Webhook]** をクリックして移動し、**[Webhook]** タブを選択して **Webhookの作成** ボタンをクリックします。
 
-    .. image:: resources/apikey1.PNG 
-        :width: 700 
-        :alt: コネクト > API/Webhook メニューの位置 
-
-
-2. **[Webhook]** タブを選択し、**Webhookの作成** ボタンをクリックします。
-
-    .. image:: resources/webhook2.PNG 
-        :width: 700 
-        :alt: 「Webhookの作成」ボタン 
+    .. image:: resources/apikey1_1.png
+        :width: 700
+        :alt: コネクト > API/Webhook メニューの位置
 
 
-3. Webhook の作成ポップアップで名前、Webhookを受信するURL、アクティブ状態を選択します。
+2. Webhook の作成ポップアップで名前、Webhookを受信するURL、アクティブ状態を選択します。
 
     .. image:: resources/webhook3.PNG
         :width: 700
         :alt: 「Webhookの作成」ポップアップ
 
 
-4. **適用対象**\ を選択します。適用対象は、**すべての文書、マイファイルで作成した文書、テンプレートで作成した文書** の中から選択できます。
+3. **適用対象**\ を選択します。適用対象は、**すべての文書、マイファイルで作成した文書、テンプレートで作成した文書** の中から選択できます。
 
     .. image:: resources/webhook4.PNG
         :width: 700
@@ -77,13 +70,13 @@ Webhookの作成
 
 
 
-5. **検証タイプ**\ を選択します。検証タイプは、 **検証なし、Bearer token、Basic認証、eformsign signature** の中から選択することができます。各検証タイプの説明は、`Webhookの検証 <#webhookauth>`__\ をご確認ください。
+4. **検証タイプ**\ を選択します。検証タイプは、 **検証なし、Bearer token、Basic認証、eformsign signature** の中から選択することができます。各検証タイプの説明は、`Webhookの検証 <#webhookauth>`__\ をご確認ください。
 
 .. image:: resources/Webhook_add_popup3.png
     :width: 500
     :alt: 「Webhookの作成」ポップアップ6
 
-6. **登録** ボタンをクリックすると、Webhookが追加されます。 **Webhook管理** リストで追加したWebhookを確認することができます。
+5. **登録** ボタンをクリックすると、Webhookが追加されます。 **Webhook管理** リストで追加したWebhookを確認することができます。
 
 .. image:: resources/Webhook_add.png
     :width: 700
@@ -448,7 +441,7 @@ PHP
         use eformsignECDSA\PublicKey;
          
         define('PUBLIC_KEY', '発行したpublic keyを入力してください。');
-        ...
+         
         /*
          *  requestでheaderとbodyを読み取ります。
          *

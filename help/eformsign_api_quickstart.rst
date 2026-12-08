@@ -39,14 +39,12 @@ eformsign APIを使用して文書を作成し、送信するには、事前にe
 
 
 1. 代表管理者アカウントでeformsignにログインします。
-2. メニューからテンプレート管理をクリックして、テンプレート管理ページに移動します。
-3. 新規テンプレートとなるファイルをアップロードします。
+2. メニューから **テンプレート管理**\ をクリックして移動します。
+3. 新しいテンプレートを作成するため、**新規テンプレートで作成**\ をクリックします。
 
-
-.. image:: resources/1_template_list.png
+.. image:: resources/1_template_list_1.png
     :width: 700
-    :alt: テンプレート管理メニュー
-
+    :alt: テンプレート管理 - 新規テンプレートで作成
 
 
 4. **文書参加者** 設定ポップアップで **文書作成の参加者** を設定します。本ガイドでは、初回作成者である **開始**\ と受信者である **会員**\ の設定を行います。
@@ -92,23 +90,15 @@ eformsign APIを使用して文書を作成し、送信するには、事前にe
 テンプレートを作成したら、次はAPIキーを作成します。
 
 
-1. eformsignにログイン後、 **[コネクト > API/Webhook > APIキー]** ページに移動します。
+1. eformsignで **[コネクト > API/Webhook > APIキー]** ページに移動し、画面右側の **APIキーの作成**\ をクリックします。
 
-.. image:: resources/6_generate_apiKey.png
+.. image:: resources/apikey-menu.png
     :width: 700
     :alt: API/Webhookメニュー
 
 
 
-2. 画面右側の **APIキーの作成** ボタンをクリックします。
-
-.. image:: resources/7_click_apiKey_button.png
-    :width: 700
-    :alt: APIキーの作成ボタン
-
-
-
-3. **APIキーの作成** ポップアップが表示されたら、 **エイリアス** と **アプリケーション名** を入力、 **検証タイプ** は **Bearer token** を選択し、**値** を入力して **保存** します。
+2. **APIキーの作成** ポップアップが表示されたら、 **エイリアス** と **アプリケーション名** を入力、 **検証タイプ** は **Bearer token** を選択し、**値** を入力して **保存** します。
 
 .. note:: 
     
@@ -121,10 +111,10 @@ eformsign APIを使用して文書を作成し、送信するには、事前にe
 
 .. note:: 
     
-   検証タイプの詳細については、eformsign APIの使い方ガイドの `APIキーの作成と秘密鍵の確認 <https://eformsignkr.github.io/developers/help/eformsign_api.html#api>`_ をご参照ください。
+   検証タイプの詳細については、eformsign APIの使い方ガイドの `APIキーの作成と秘密鍵の確認 <https://eformsignjp.github.io/developers/help/eformsign_api.html#apikey>`_ をご参照ください。
 
     
-4. 作成したAPIキーを確認してコピーします。APIキーはAccessトークンを発行する際に必要です。
+3. 作成したAPIキーを確認してコピーします。APIキーはAccessトークンを発行する際に必要です。
 
 .. image:: resources/9_check_apiKey_value.png
     :width: 700
@@ -137,8 +127,7 @@ eformsign APIを使用して文書を作成し、送信するには、事前にe
 
 APIキーの作成後は、認証をしてAccessトークンを発行する必要があります。 今回のガイドでは、APIテストツールとしてPostmanを使用してAPIキーを認証後、Accessトークンを発行します。
 
-1. **eformsign API実践ガイド用** をご用意しました。Accessトークン発行と文書の作成・送信のテストを簡単に行うことができます。テストを行うには以下のRun in Postmanボタンをクリックしてください。
-**eformsign API実践ガイド用** Postman collectionは、実践ガイドに必要なAPIのみ対象としています。現在提供中のすべてのAPIを確認するには `Swagger eformsign APIガイド <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents>`_ からご確認ください。
+1. Accessトークンの発行と文書の作成・送信を簡単かつスピーディーにテストできるよう、**eformsign API reference collection**\ をご用意しました。以下のRun in Postmanボタンをクリックしてください。
 
 .. image:: resources/run_in_postman.PNG
     :alt: Run in Postmanボタン
@@ -149,14 +138,14 @@ APIキーの作成後は、認証をしてAccessトークンを発行する必�
 
 2. 上記のボタンをクリックするとログイン画面が表示されます。あらかじめ登録したアカウントでログインしてください。
 
-3.ログイン後、次のような画面が表示されたら **Fork Collection**\ をクリックします。eformsign API実践ガイド用をユーザーのworkspaceにforkします。
+3. ログイン後、次のような画面が表示されたら **Fork Collection**\ をクリックします。eformsign API reference collectionをユーザーのworkspaceにforkします。
 
 .. image:: resources/fork_collection.PNG
     :width: 700
     :alt: Fork collection
 
 
-4. eformsign API実践ガイド用をworkspaceにforkすると、次のような画面が表示されます。
+4. eformsign API reference collectionをworkspaceにforkすると、次のような画面が表示されます。
 
 .. image:: resources/13_after_folk_postman.png
     :width: 700
@@ -233,7 +222,7 @@ APIを使った文書の作成・記入依頼
 
 APIキーの認証とAccessトークンの発行が終わり、準備ができました。APIを使用して文書の作成と記入依頼を行います。
 
-1. eformsign API実践ガイド用のdocumentフォルダで、POST新規文書作成(初回作成者が会社メンバー)を選択します。
+1. eformsign API reference collectionのdocumentフォルダで、POST新規文書作成(初回作成者が会社メンバー)を選択します。
 
     .. important:: 
         
@@ -341,4 +330,4 @@ APIキーの認証とAccessトークンの発行が終わり、準備ができ�
 
 上記のような方法でeformsignの様々なAPIを簡単にテストすることができます。
 
-eformsign APIに関する詳しい情報は `eformsign APIの使い方 <https://eformsignkr.github.io/developers/help/eformsign_api.html#eformsign-api>`_ と `Swagger eformsign APIガイド <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents>`_ からご確認いただけます。
+eformsign APIに関する詳しい情報は `eformsign APIの使い方 <https://eformsignjp.github.io/developers/help/eformsign_api.html#eformsign-api>`_ と `Swagger eformsign APIガイド <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents>`_ からご確認いただけます。

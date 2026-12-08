@@ -28,123 +28,6 @@
 
 <div id="top_nav">
     
-        <div id="notification_banner" data-banner-hiding="temporary" v-show="!permanentlyHidden">
-    <p v-if="visible" id="content"><a href="https://www.eformsign.com/jp/index.html">eformsignへ移動</a></p>
-    <a class="close" href="#" @click.prevent="toggleVisible()">[[ visible ? '&#x25B2; HIDE' : '&#x25BC; SHOW BANNER' ]]</a>
-</div>
-
-<script>
-(function() {
-    const topNav = document.querySelector('#top_nav')
-    const notificationContent = document.querySelector('#notification_banner p#content').innerText
-    const localStorageKey = 'readNotification'
-    const bannerHiding = document.querySelector('#notification_banner').dataset['bannerHiding']
-    const cssVariableName = '--navbarHeight'
-    const rootElement = document.documentElement
-
-    /*************************************************************************/
-    // Local storage for remembering if the user has read the notification.
-
-    function checkAlreadyRead() {
-        return localStorage.getItem(localStorageKey) == notificationContent
-    }
-
-    function setRead() {
-        localStorage.setItem(localStorageKey, notificationContent)
-    }
-
-    function clearRead() {
-        localStorage.removeItem(localStorageKey)
-    }
-
-    const alreadyRead = checkAlreadyRead()
-    const permanentlyHidden = alreadyRead && bannerHiding == 'permanent'
-
-    /*************************************************************************/
-    // Updating a CSS variable so other elements adjust to the nav bar height.
-
-    function updateNavbarHeight() {
-        // Only update it if the delta is significant. Otherwise it causes
-        // unnecessary browser repaints.
-        const documentStyles = getComputedStyle(rootElement)
-        // We store the value in REM, so need to convert to pixels
-        const currentValue = parseFloat(
-            documentStyles.getPropertyValue(cssVariableName)
-        ) * parseFloat(documentStyles.fontSize)
-
-        const newValue = topNav.clientHeight
-
-        if (newValue - 5 > currentValue) {
-            console.log(`Updating ${cssVariableName} - overlapping`)
-            rootElement.style.setProperty(
-                cssVariableName, newValue + "px"
-            );
-        } else if (currentValue - newValue >= 30) {
-            console.log(`Updating ${cssVariableName} - gap too large`)
-            rootElement.style.setProperty(
-                cssVariableName, newValue + "px"
-            );
-        }
-    }
-
-    /*************************************************************************/
-    // After loading the page, and resizing the window, recalculate the nav bar
-    // height.
-
-    if (!permanentlyHidden) {
-        // This height is approximately correct when there's a banner, so
-        // shouldn't require any page reflow:
-        rootElement.style.setProperty(
-            '--navbarHeight', "5.5rem"
-        );
-
-        document.addEventListener("DOMContentLoaded", function() {
-            updateNavbarHeight()
-        });
-
-        var interval = undefined
-
-        window.addEventListener('resize', () => {
-            if (interval) {
-                clearTimeout(interval)
-            }
-            interval = setTimeout(() => {
-                console.log("Finished resizing")
-                updateNavbarHeight()
-            }, 100)
-        })
-    }
-
-    /*************************************************************************/
-
-    PetiteVue.createApp({
-        visible: !alreadyRead,
-        permanentlyHidden: permanentlyHidden,
-        bannerHiding: bannerHiding,
-        $delimiters: ['[[', ']]'],
-        toggleVisible() {
-            this.visible = !this.visible
-
-            if (this.visible) {
-                clearRead()
-            } else {
-                setRead()
-            }
-
-            if (!this.visible && bannerHiding == 'permanent') {
-                this.permanentlyHidden = true
-            }
-
-            // Run this after Vue has had time to update the DOM:
-            setTimeout(
-                updateNavbarHeight,
-                0
-            )
-        }
-    }).mount('#notification_banner')
-})()
-</script>
-    
 
     <nav>
         
@@ -154,7 +37,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">eformsign API ガイド</a></h1>
+        <h1><a href="../index.html" title="Go to homepage"><img src="../_static/eformsign_API_guide_logo.png"/></a></h1>
             <a id="source_link" href="https://www.eformsign.com/jp/index.html">
     
         <svg width="100%" height="100%" viewBox="0 0 92 92" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
@@ -301,21 +184,15 @@
 <p>APIキーは代表管理者のみ発行することができます。代表管理者でない場合は、代表管理者にご確認ください。</p>
 </div>
 <ol class="arabic">
-<li><p>eformsignに代表管理者としてログインし、メニューツリーから <strong>[コネクト] &gt;[ API/Webhook]</strong> に移動します。</p>
+<li><p>メニューから <strong>[コネクト] &gt; [API/Webhook]</strong> をクリックして移動し、<strong>APIキーの作成</strong> ボタンをクリックします。</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../_images/apikey1.png"><img alt="コネクト &gt; API/Webhook メニューの位置" src="../_images/apikey1.png" style="width: 700px;" />
+<div><a class="reference internal image-reference" href="../_images/apikey-menu.png"><img alt="コネクト &gt; API/Webhook メニューの位置" src="../_images/apikey-menu.png" style="width: 700px;" />
 </a>
 </div></blockquote>
 </li>
-<li><p><strong>[APIキー]</strong> タブを選択し、<strong>APIキーの作成</strong> ボタンをクリックします。</p>
+<li><p><strong>APIキーの作成</strong> ポップアップ画面に <strong>エイリアス</strong> と <strong>アプリケーション名</strong> を入力します。</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../_images/apikey2.png"><img alt="「APIキー登録」ボタン" src="../_images/apikey2.png" style="width: 700px;" />
-</a>
-</div></blockquote>
-</li>
-<li><p><strong>APIキーの作成</strong> ポップアップ画面にエイリアスとアプリケーション名を入力し、<strong>保存</strong> ボタンをクリックします。</p>
-<blockquote>
-<div><a class="reference internal image-reference" href="../_images/apikey3.PNG"><img alt="「APIキーの作成」ポップアップ画面" src="../_images/apikey3.PNG" style="width: 700px;" />
+<div><a class="reference internal image-reference" href="../_images/apikeyauth_1.png"><img alt="「APIキーの作成」ポップアップ画面" src="../_images/apikeyauth_1.png" style="width: 400px;" />
 </a>
 </div></blockquote>
 </li>
@@ -328,7 +205,7 @@
 <li><p><strong>Bearer Token</strong>: 事前に設定した値をもとに検証を行う方式です。</p></li>
 </ul>
 <blockquote>
-<div><a class="reference internal image-reference" href="../_images/apikeyauth1.PNG"><img alt="「APIキーの作成」ポップアップ1" src="../_images/apikeyauth1.PNG" style="width: 300px;" />
+<div><a class="reference internal image-reference" href="../_images/apikeyauth1_1.png"><img alt="「APIキーの作成」ポップアップ1" src="../_images/apikeyauth1_1.png" style="width: 300px;" />
 </a>
 <p>検証タイプを <strong>Bearer token</strong>に設定し、トークンの値を <strong>値</strong>欄に入力し、 <strong>保存</strong>します。 <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/token/post-api_auth-access_token">Access Tokenの発行</a>の際に要請ヘッダeformsign_signatureにトークンの値を <strong>Bearer トークンの値</strong> の形式で入力します。以下の例をご参照ください。</p>
 <div class="highlight-Javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">curl</span><span class="w"> </span><span class="o">--</span><span class="nx">location</span><span class="w"> </span><span class="o">--</span><span class="nx">request</span><span class="w"> </span><span class="nx">POST</span><span class="w"> </span><span class="s1">&#39;https://service.eformsign.com/v2.0/api_auth/access_token&#39;</span><span class="w"> </span><span class="o">\</span>
@@ -346,7 +223,7 @@
 <li><p><strong>Basic Authentication</strong>: IDとパスワードをもとに検証を行う方式です。</p></li>
 </ul>
 <blockquote>
-<div><a class="reference internal image-reference" href="../_images/apikeyauth2.PNG"><img alt="「APIキーの作成」ポップアップ2" src="../_images/apikeyauth2.PNG" style="width: 300px;" />
+<div><a class="reference internal image-reference" href="../_images/apikeyauth2_1.png"><img alt="「APIキーの作成」ポップアップ2" src="../_images/apikeyauth2_1.png" style="width: 300px;" />
 </a>
 <p>検証タイプを <strong>Basic authentication</strong>に設定し、使用するIDとパスワードを入力後 <strong>保存</strong>します。 <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/token/post-api_auth-access_token">Access Tokenの発行</a>の際は要請ヘッダeformsign_signatureに <strong>ID:パスワード</strong> の形式でBase64インコードした値を入力します。以下の例をご参照ください。</p>
 <div class="highlight-Javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">curl</span><span class="w"> </span><span class="o">--</span><span class="nx">location</span><span class="w"> </span><span class="o">--</span><span class="nx">request</span><span class="w"> </span><span class="nx">POST</span><span class="w"> </span><span class="s1">&#39;https://service.eformsign.com/v2.0/api_auth/access_token&#39;</span><span class="w"> </span><span class="o">\</span>
@@ -364,12 +241,12 @@
 <li><p><strong>eformsign Signature</strong>: eformsign Signatureの署名の値を利用して検証を行う方式です。検証タイプを <strong>eformsign signature</strong>に設定し、保存します。eformsign Signatureで署名を生成する方法は <a class="reference external" href="#eformsign-signature">署名の生成方法</a>をご参照ください。</p></li>
 </ul>
 </div>
-<ol class="arabic" start="5">
+<ol class="arabic" start="4">
 <li><p>作成されたキーリストから <strong>キーを表示</strong> ボタンをクリックすると、APIキーと秘密鍵を確認することができます。</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../_images/apikey4.png"><img alt="「APIキーを表示」ボタンの位置" src="../_images/apikey4.png" style="width: 700px;" />
+<div><a class="reference internal image-reference" href="../_images/apikey4_1.png"><img alt="「APIキーを表示」ボタンの位置" src="../_images/apikey4_1.png" style="width: 700px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/apikey5.png"><img alt="APIキーと秘密鍵の確認" src="../_images/apikey5.png" style="width: 700px;" />
+<a class="reference internal image-reference" href="../_images/apikey5_1.png"><img alt="APIキーと秘密鍵の確認" src="../_images/apikey5_1.png" style="width: 700px;" />
 </a>
 </div></blockquote>
 </li>
@@ -401,7 +278,6 @@ eformsign_signatureは非対称キー方式と楕円曲線暗号化(Elliptic cur
 <p>署名アルゴリズムには、SHA256withECDSAを使用しています。</p>
 </div>
 <p>署名の生成方法については、Java、JavaScript (Node.js)、Python、PHPと言語ごとにご説明します。</p>
-<p>署名の作成方法については、Java、Python、PHPの各言語に分けて説明します。</p>
 <section id="java">
 <h3>Java<a class="headerlink" href="#java" title="Link to this heading"></a></h3>
 <p>Javaの例では、署名生成のためにjava.securityパッケージを使用します。</p>
@@ -680,7 +556,7 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 </section>
 <section id="id4">
 <h2>API提供リスト<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>eformsign APIは、署名を作成するためのAPIと文書の作成・処理のためのAPI、メンバーおよびグループ管理のためのAPIの3つのAPIで構成されています。</p>
+<p>eformsign APIは、トークンの発行と更新のAPI、文書の作成と処理のAPI、テンプレート管理のAPI、メンバーとグループ管理のAPI、会社印管理のAPIで構成されています。</p>
 <section id="access-token-api">
 <span id="id5"></span><h3>トークンの発行と更新のAPI<a class="headerlink" href="#access-token-api" title="Link to this heading"></a></h3>
 <p>APIを使用するためには、まずAccess Tokenを発行する必要があります。発行したトークンには有効期限があり、有効期間経過後は更新または再発行が必要です。</p>
@@ -744,27 +620,38 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 <p>Access Token APIの <strong>Authorize</strong> ボタンにはAPIキー値の入力が必要です。</p>
 </div>
 <p>現在提供中の <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document">文書API</a>は以下のとおりです。</p>
-<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents">文書の新規作成_内部受信者</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-external">文書の新規作成_外部受信者</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID">文書情報の照会</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID-download_files">文書ファイルのダウンロード_文書PDFおよび監査証跡証明書</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID-download_attach_files">添付ファイルのダウンロード</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents">文書リストの照会</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-list-documents">文書リストの照会(POST)</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/delete-api-documents">文書の削除</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-cancel">文書の無効化</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-document_id-re_request_outsider">外部受信者に対する再依頼</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-forms-mass_documents%3Ftemplate_id%3D-form_id">文書の一括生成</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-forms%2Fmass_multi_documents">文書の一括作成_複数テンプレート</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-companies-COMPANY_ID-use_status">利用状況の照会</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-document-DOCUMENT_ID-decline">内部受信者の差戻し</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-document-DOCUMENT_ID-external_decline">外部受信者の差戻し</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-forms">作成可能なテンプレートリストの照会</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/delete-forms">テンプレートの削除</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents">文書の新規作成_内部受信者</a> - 会社のメンバーがテンプレートから文書を1件作成します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-external">文書の新規作成_外部受信者</a> - 会社のメンバーではないユーザーが文書を1件作成します。
+(参考： <strong>テンプレート設定 &gt; ワークフロー設定</strong>の開始ステップのプロパティで <strong>URLで文書作成を許可</strong>にチェックが入っているテンプレートのみ使用できます。)</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-forms-mass_documents%3Ftemplate_id%3D-form_id">文書の一括作成</a> - 会社のメンバーのアカウントで、1つのテンプレートから文書を複数件一括作成します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-forms%2Fmass_multi_documents">文書の一括作成_複数テンプレート</a> - メンバーのアカウントで、複数のテンプレートから文書を一括作成するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-document_id-re_request_outsider">文書の再依頼</a> - 受信者に依頼済みの文書を再度依頼するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID">文書情報の照会</a> - 特定の文書の一般情報、詳細情報、履歴、進行状況などを照会します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID-download_files">文書ファイルのダウンロード_文書PDFおよび監査証跡証明書</a> - 文書ファイルおよび監査証跡証明書ファイルをPDF形式でダウンロードします。</p>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID-download_attach_files">添付ファイルのダウンロード</a> - 文書に添付されたファイルをダウンロードします。</p>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents">文書リストの照会</a> - 文書トレイの文書リストを照会し、各文書の一般情報、詳細情報、履歴、進行状況などを確認できるAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-list-documents">文書リストの照会(POST)</a> - 文書トレイの文書リストを照会し、各文書の一般情報、詳細情報、履歴、進行状況などを確認できるAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/delete-api-documents">文書の削除</a> - 文書を削除するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-cancel">文書の無効化</a> - 文書を無効化するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-companies-COMPANY_ID-use_status">利用状況の照会</a> - 期間(年/月)ごとの利用状況を照会するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-document-DOCUMENT_ID-decline">内部受信者の差戻し</a> - 文書を差戻し、前の状態に戻すAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-document-DOCUMENT_ID-external_decline">外部受信者の差戻し</a> - 文書を差戻し、前の状態に戻すAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-optimize">PDF圧縮API</a> - PDFファイルをリクエストする際、ファイルを圧縮するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-documents-DOCUMENT_ID-document_component">文書コンポーネント情報の照会</a> - 文書で使用されているコンポーネントリストの情報を照会するAPIです。</p>
 </section>
 <hr class="docutils" />
-<section id="id28">
-<h3>メンバーとグループ管理のAPI<a class="headerlink" href="#id28" title="Link to this heading"></a></h3>
+<section id="id27">
+<h3>テンプレート管理のAPI<a class="headerlink" href="#id27" title="Link to this heading"></a></h3>
+<p>APIを使用してテンプレートを管理することができます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/templates/get-api-forms">作成可能なテンプレートリストの照会</a> - 会社のメンバー情報を含むAccess Tokenで、作成可能なテンプレートのリストを照会するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/templates/get-api-forms-form_id">単一テンプレート情報の照会</a> - 内部メンバーが作成可能なテンプレートの情報を照会するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/templates/get-api-template_image-template_image_id">テンプレートイメージのダウンロード</a> - テンプレートのイメージをダウンロードするAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/templates/patch-api-forms-form_id-permissions">テンプレートの修正・作成権限の修正</a> - テンプレートに対するメンバーの権限を修正するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/templates/delete-forms">テンプレートの削除</a> - テンプレートを削除するAPIです。</p>
+</section>
+<hr class="docutils" />
+<section id="id33">
+<h3>メンバーとグループ管理のAPI<a class="headerlink" href="#id33" title="Link to this heading"></a></h3>
 <p>APIを使用してメンバーとグループを管理することができます。メンバーとグループのリストの照会、メンバーとグループの修正、削除を行うことができます。</p>
 <div class="admonition caution">
 <p class="admonition-title">注意</p>
@@ -775,33 +662,43 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 <p>APIの <strong>Authorize</strong> ボタンにはAPIキー値の入力が必要です。</p>
 </div>
 <p>現在提供している <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members">メンバーとグループ管理のAPI</a>は以下のとおりです。</p>
-<section id="id31">
-<h4>メンバー管理 API<a class="headerlink" href="#id31" title="Link to this heading"></a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/get-api-members">メンバーリストの照会</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/patch-api-members-member_id">メンバー修正</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/delete-api-members-member_id">メンバー削除</a></p>
+<section id="id36">
+<h4>メンバー管理 API<a class="headerlink" href="#id36" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/get-api-members">メンバーリストの照会</a> - 会社に所属するメンバーのリストを照会します。削除されたメンバーを除き、アクティブ、非アクティブ、退会したメンバーの情報を含むリストを照会できます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/patch-api-members-member_id">メンバー修正</a> - 会社のメンバー情報を修正します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/members/delete-api-members-member_id">メンバー削除</a> - 会社からメンバーを削除します。該当メンバーのeformsignアカウントは削除されず、会社からのみ退会となります。</p>
 </section>
-<section id="id35">
-<h4>グループ管理 API<a class="headerlink" href="#id35" title="Link to this heading"></a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/get-api-groups">グループリストの照会</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/post-api-groups">グループ追加</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/patch-api-groups">グループ修正</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/delete-api-groups">グループ削除</a></p>
+<section id="id40">
+<h4>グループ管理 API<a class="headerlink" href="#id40" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/get-api-groups">グループリストの照会</a> - 会社のグループリストを照会します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/post-api-groups">グループ追加</a> - 会社に新しいグループを追加します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/patch-api-groups">グループ修正</a> - 会社のグループ情報を修正します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/groups/delete-api-groups">グループ削除</a> - 会社のグループを削除します。</p>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
 <p>各eformsign APIについての詳しい説明は <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/">こちら</a>をご覧ください。</p>
 </div>
 </section>
 </section>
+<hr class="docutils" />
+<section id="id45">
+<h3>会社印管理のAPI<a class="headerlink" href="#id45" title="Link to this heading"></a></h3>
+<p>APIを使用して会社印を管理することができます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/company%20stamps/get-api-company_stamp-STAMP_ID">会社印情報の照会</a> - 会社印の情報を照会するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/company%20stamps/get-api-company_stamp">会社印リストの照会</a> - 会社印のリストを照会するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/company%20stamps/post-api-company_stamp">会社印の追加</a> - 会社印管理に会社印を追加するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PATCH</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/company%20stamps/patch-api-company_stamp-STAMP_ID">会社印の修正</a> - 会社印管理に登録された会社印を修正するAPIです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>: <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/company%20stamps/delete-api-company_stamp-STAMP_ID">会社印の削除</a> - 会社印管理の会社印を削除するAPIです。</p>
 </section>
-<section id="id40">
-<h2>APIコード<a class="headerlink" href="#id40" title="Link to this heading"></a></h2>
+</section>
+<section id="id51">
+<h2>APIコード<a class="headerlink" href="#id51" title="Link to this heading"></a></h2>
 <p>Open APIを使用する際は、以下のコードをご参照ください。</p>
-<section id="id41">
-<h3>APIステータスコード<a class="headerlink" href="#id41" title="Link to this heading"></a></h3>
+<section id="id52">
+<h3>APIステータスコード<a class="headerlink" href="#id52" title="Link to this heading"></a></h3>
 <p>APIステータスコードは、以下の通りです。</p>
-<section id="id42">
-<h4>200<a class="headerlink" href="#id42" title="Link to this heading"></a></h4>
+<section id="id53">
+<h4>200<a class="headerlink" href="#id53" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 30.0%" />
@@ -822,8 +719,8 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 </tbody>
 </table>
 </section>
-<section id="id43">
-<h4>202<a class="headerlink" href="#id43" title="Link to this heading"></a></h4>
+<section id="id54">
+<h4>202<a class="headerlink" href="#id54" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 7.7%" />
@@ -848,8 +745,8 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 </tbody>
 </table>
 </section>
-<section id="id44">
-<h4>400<a class="headerlink" href="#id44" title="Link to this heading"></a></h4>
+<section id="id55">
+<h4>400<a class="headerlink" href="#id55" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 7.7%" />
@@ -886,8 +783,8 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 </tbody>
 </table>
 </section>
-<section id="id45">
-<h4>403<a class="headerlink" href="#id45" title="Link to this heading"></a></h4>
+<section id="id56">
+<h4>403<a class="headerlink" href="#id56" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 7.7%" />
@@ -924,8 +821,8 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 </tbody>
 </table>
 </section>
-<section id="id46">
-<h4>405<a class="headerlink" href="#id46" title="Link to this heading"></a></h4>
+<section id="id57">
+<h4>405<a class="headerlink" href="#id57" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 7.7%" />
@@ -946,8 +843,8 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 </tbody>
 </table>
 </section>
-<section id="id47">
-<h4>500<a class="headerlink" href="#id47" title="Link to this heading"></a></h4>
+<section id="id58">
+<h4>500<a class="headerlink" href="#id58" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 7.7%" />
@@ -985,19 +882,19 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>内部受信者</p></td>
+<tr class="row-even"><td><p>メンバー</p></td>
 <td><p>01</p></td>
-<td><p>会社に所属する内部メンバーの場合</p></td>
+<td><p>会社の内部メンバーの場合</p></td>
 </tr>
-<tr class="row-odd"><td><p>外部受信者</p></td>
+<tr class="row-odd"><td><p>外部ユーザー</p></td>
 <td><p>02</p></td>
-<td><p>会社に所属しない外部メンバーの場合</p></td>
+<td><p>会社の内部メンバーではない外部ユーザーの場合</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="id48">
-<h3>ステップタイプ<a class="headerlink" href="#id48" title="Link to this heading"></a></h3>
+<section id="step-type">
+<h3>ステップタイプ(step_type)<a class="headerlink" href="#step-type" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 22.2%" />
@@ -1097,6 +994,46 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 <td><p>045</p></td>
 <td><p>文書の差戻し依頼</p></td>
 </tr>
+<tr class="row-odd"><td><p>doc_request_approval</p></td>
+<td><p>010</p></td>
+<td><p>文書の決裁依頼</p></td>
+</tr>
+<tr class="row-even"><td><p>doc_accept_approval</p></td>
+<td><p>012</p></td>
+<td><p>文書の決裁承認</p></td>
+</tr>
+<tr class="row-odd"><td><p>doc_reject_approval</p></td>
+<td><p>011</p></td>
+<td><p>文書の決裁差戻し</p></td>
+</tr>
+<tr class="row-even"><td><p>doc_cancel</p></td>
+<td><p>013</p></td>
+<td><p>文書の決裁キャンセル</p></td>
+</tr>
+<tr class="row-odd"><td><p>doc_request_reception</p></td>
+<td><p>020</p></td>
+<td><p>内部受信者に依頼</p></td>
+</tr>
+<tr class="row-even"><td><p>doc_accept_reception</p></td>
+<td><p>022</p></td>
+<td><p>内部受信者の承認</p></td>
+</tr>
+<tr class="row-odd"><td><p>doc_reject_reception</p></td>
+<td><p>021</p></td>
+<td><p>内部受信者の差戻し</p></td>
+</tr>
+<tr class="row-even"><td><p>doc_request_outsider</p></td>
+<td><p>030</p></td>
+<td><p>外部受信者に依頼</p></td>
+</tr>
+<tr class="row-odd"><td><p>doc_accept_outsider</p></td>
+<td><p>032</p></td>
+<td><p>外部受信者の承認</p></td>
+</tr>
+<tr class="row-even"><td><p>doc_reject_outsider</p></td>
+<td><p>031</p></td>
+<td><p>外部受信者の差戻し</p></td>
+</tr>
 <tr class="row-odd"><td><p>doc_request_participant</p></td>
 <td><p>060</p></td>
 <td><p>参加者に依頼</p></td>
@@ -1141,23 +1078,23 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 <tbody>
 <tr class="row-even"><td><p>下書き保存</p></td>
 <td><p>00</p></td>
-<td><p>開始ステップで下書きとして保存した状態</p></td>
+<td><p>開始ステップで下書きとして保存された文書の状態</p></td>
 </tr>
 <tr class="row-odd"><td><p>進行中</p></td>
 <td><p>01</p></td>
-<td><p>決裁依頼、外部受信者に依頼、閲覧、内部受信者に依頼</p></td>
+<td><p>文書への参加または検討が依頼された状態</p></td>
 </tr>
 <tr class="row-even"><td><p>修正中</p></td>
 <td><p>02</p></td>
-<td><p>文書の修正中 (内部受信者、作成者)</p></td>
+<td><p>文書の修正中 (メンバー、作成者)</p></td>
 </tr>
 <tr class="row-odd"><td><p>完了</p></td>
 <td><p>03</p></td>
-<td><p>文書が完了した状態</p></td>
+<td><p>文書が最終的に完了した状態</p></td>
 </tr>
 <tr class="row-even"><td><p>差戻し</p></td>
 <td><p>04</p></td>
-<td><p>決済の差戻し、内部受信者の差戻し、外部受信者の差戻し</p></td>
+<td><p>参加者/検討者が文書を差戻した状態</p></td>
 </tr>
 <tr class="row-odd"><td><p>無効化</p></td>
 <td><p>05</p></td>
@@ -1165,7 +1102,7 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 </tr>
 <tr class="row-even"><td><p>無効化依頼</p></td>
 <td><p>06</p></td>
-<td><p>内部受信者のステップ</p></td>
+<td><p>文書の無効化が依頼された状態</p></td>
 </tr>
 </tbody>
 </table>
@@ -1195,7 +1132,7 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 </tr>
 <tr class="row-even"><td><p>doc_complete</p></td>
 <td><p>003</p></td>
-<td><p>文書の完了</p></td>
+<td><p>文書の最終完了</p></td>
 </tr>
 <tr class="row-odd"><td><p>doc_request_approval</p></td>
 <td><p>010</p></td>
@@ -1259,7 +1196,7 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 </tr>
 <tr class="row-even"><td><p>doc_refuse_revoke</p></td>
 <td><p>041</p></td>
-<td><p>無効化依頼の依頼拒否</p></td>
+<td><p>無効化依頼の拒否</p></td>
 </tr>
 <tr class="row-odd"><td><p>doc_revoke</p></td>
 <td><p>042</p></td>
@@ -1329,7 +1266,7 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 <td><p>071</p></td>
 <td><p>検討者の差戻し</p></td>
 </tr>
-<tr class="row-even"><td><p>doc_request_reviewer</p></td>
+<tr class="row-even"><td><p>doc_accept_reviewer</p></td>
 <td><p>072</p></td>
 <td><p>検討者の承認</p></td>
 </tr>
@@ -1340,6 +1277,30 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 <tr class="row-even"><td><p>doc_open_review</p></td>
 <td><p>074</p></td>
 <td><p>検討者の閲覧(外部受信者)</p></td>
+</tr>
+<tr class="row-odd"><td><p>doc_request_reader</p></td>
+<td><p>075</p></td>
+<td><p>閲覧者に依頼</p></td>
+</tr>
+<tr class="row-even"><td><p>doc_read</p></td>
+<td><p>076</p></td>
+<td><p>閲覧者の閲覧</p></td>
+</tr>
+<tr class="row-odd"><td><p>doc_rerequest_reader</p></td>
+<td><p>077</p></td>
+<td><p>閲覧者に再依頼</p></td>
+</tr>
+<tr class="row-even"><td><p>doc_inperson_start</p></td>
+<td><p>090</p></td>
+<td><p>対面署名の開始</p></td>
+</tr>
+<tr class="row-odd"><td><p>doc_inperson_tempsave</p></td>
+<td><p>091</p></td>
+<td><p>対面署名の下書き保存</p></td>
+</tr>
+<tr class="row-even"><td><p>doc_inperson_complete</p></td>
+<td><p>092</p></td>
+<td><p>対面署名の完了</p></td>
 </tr>
 </tbody>
 </table>
@@ -1383,25 +1344,27 @@ C#(.NET) - Program.cs</li></ul><div class="tab codetab selected" data-id="0">
 </ul>
 </li>
 <li><a class="reference internal" href="#id10">文書の作成と処理のAPI</a></li>
-<li><a class="reference internal" href="#id28">メンバーとグループ管理のAPI</a><ul>
-<li><a class="reference internal" href="#id31">メンバー管理 API</a></li>
-<li><a class="reference internal" href="#id35">グループ管理 API</a></li>
+<li><a class="reference internal" href="#id27">テンプレート管理のAPI</a></li>
+<li><a class="reference internal" href="#id33">メンバーとグループ管理のAPI</a><ul>
+<li><a class="reference internal" href="#id36">メンバー管理 API</a></li>
+<li><a class="reference internal" href="#id40">グループ管理 API</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#id45">会社印管理のAPI</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id40">APIコード</a><ul>
-<li><a class="reference internal" href="#id41">APIステータスコード</a><ul>
-<li><a class="reference internal" href="#id42">200</a></li>
-<li><a class="reference internal" href="#id43">202</a></li>
-<li><a class="reference internal" href="#id44">400</a></li>
-<li><a class="reference internal" href="#id45">403</a></li>
-<li><a class="reference internal" href="#id46">405</a></li>
-<li><a class="reference internal" href="#id47">500</a></li>
+<li><a class="reference internal" href="#id51">APIコード</a><ul>
+<li><a class="reference internal" href="#id52">APIステータスコード</a><ul>
+<li><a class="reference internal" href="#id53">200</a></li>
+<li><a class="reference internal" href="#id54">202</a></li>
+<li><a class="reference internal" href="#id55">400</a></li>
+<li><a class="reference internal" href="#id56">403</a></li>
+<li><a class="reference internal" href="#id57">405</a></li>
+<li><a class="reference internal" href="#id58">500</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#user-type">ユーザータイプ(user_type)</a></li>
-<li><a class="reference internal" href="#id48">ステップタイプ</a></li>
+<li><a class="reference internal" href="#step-type">ステップタイプ(step_type)</a></li>
 <li><a class="reference internal" href="#current-status-status-type">文書の現在のステータスタイプ (current_status.status_type)</a></li>
 <li><a class="reference internal" href="#next-status-status-type">文書の次のステータスタイプ(next_status.status_type)</a></li>
 <li><a class="reference internal" href="#action-type">アクションタイプ(action_type)</a></li>

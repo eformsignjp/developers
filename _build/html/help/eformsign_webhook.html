@@ -12,10 +12,10 @@
     <link rel="stylesheet" href="../_static/code-tabs.css" type="text/css" />
     <script src="../_static/jquery.js?v=5d32c60e"></script>
     <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../_static/documentation_options.js?v=27a1996f"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=4825356b"></script>
-    <script src="../_static/translations.js?v=8bd571c8"></script>
+    <script src="../_static/documentation_options.js?v=cf9a56a3"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4755f45a"></script>
     <script src="../_static/code-tabs.js?v=c983d12e"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
@@ -27,123 +27,6 @@
 
 <div id="top_nav">
     
-        <div id="notification_banner" data-banner-hiding="temporary" v-show="!permanentlyHidden">
-    <p v-if="visible" id="content"><a href="https://www.eformsign.com/jp/index.html">eformsignへ移動</a></p>
-    <a class="close" href="#" @click.prevent="toggleVisible()">[[ visible ? '&#x25B2; HIDE' : '&#x25BC; SHOW BANNER' ]]</a>
-</div>
-
-<script>
-(function() {
-    const topNav = document.querySelector('#top_nav')
-    const notificationContent = document.querySelector('#notification_banner p#content').innerText
-    const localStorageKey = 'readNotification'
-    const bannerHiding = document.querySelector('#notification_banner').dataset['bannerHiding']
-    const cssVariableName = '--navbarHeight'
-    const rootElement = document.documentElement
-
-    /*************************************************************************/
-    // Local storage for remembering if the user has read the notification.
-
-    function checkAlreadyRead() {
-        return localStorage.getItem(localStorageKey) == notificationContent
-    }
-
-    function setRead() {
-        localStorage.setItem(localStorageKey, notificationContent)
-    }
-
-    function clearRead() {
-        localStorage.removeItem(localStorageKey)
-    }
-
-    const alreadyRead = checkAlreadyRead()
-    const permanentlyHidden = alreadyRead && bannerHiding == 'permanent'
-
-    /*************************************************************************/
-    // Updating a CSS variable so other elements adjust to the nav bar height.
-
-    function updateNavbarHeight() {
-        // Only update it if the delta is significant. Otherwise it causes
-        // unnecessary browser repaints.
-        const documentStyles = getComputedStyle(rootElement)
-        // We store the value in REM, so need to convert to pixels
-        const currentValue = parseFloat(
-            documentStyles.getPropertyValue(cssVariableName)
-        ) * parseFloat(documentStyles.fontSize)
-
-        const newValue = topNav.clientHeight
-
-        if (newValue - 5 > currentValue) {
-            console.log(`Updating ${cssVariableName} - overlapping`)
-            rootElement.style.setProperty(
-                cssVariableName, newValue + "px"
-            );
-        } else if (currentValue - newValue >= 30) {
-            console.log(`Updating ${cssVariableName} - gap too large`)
-            rootElement.style.setProperty(
-                cssVariableName, newValue + "px"
-            );
-        }
-    }
-
-    /*************************************************************************/
-    // After loading the page, and resizing the window, recalculate the nav bar
-    // height.
-
-    if (!permanentlyHidden) {
-        // This height is approximately correct when there's a banner, so
-        // shouldn't require any page reflow:
-        rootElement.style.setProperty(
-            '--navbarHeight', "5.5rem"
-        );
-
-        document.addEventListener("DOMContentLoaded", function() {
-            updateNavbarHeight()
-        });
-
-        var interval = undefined
-
-        window.addEventListener('resize', () => {
-            if (interval) {
-                clearTimeout(interval)
-            }
-            interval = setTimeout(() => {
-                console.log("Finished resizing")
-                updateNavbarHeight()
-            }, 100)
-        })
-    }
-
-    /*************************************************************************/
-
-    PetiteVue.createApp({
-        visible: !alreadyRead,
-        permanentlyHidden: permanentlyHidden,
-        bannerHiding: bannerHiding,
-        $delimiters: ['[[', ']]'],
-        toggleVisible() {
-            this.visible = !this.visible
-
-            if (this.visible) {
-                clearRead()
-            } else {
-                setRead()
-            }
-
-            if (!this.visible && bannerHiding == 'permanent') {
-                this.permanentlyHidden = true
-            }
-
-            // Run this after Vue has had time to update the DOM:
-            setTimeout(
-                updateNavbarHeight,
-                0
-            )
-        }
-    }).mount('#notification_banner')
-})()
-</script>
-    
 
     <nav>
         
@@ -153,7 +36,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">eformsign API ガイド</a></h1>
+        <h1><a href="../index.html" title="Go to homepage"><img src="../_static/eformsign_API_guide_logo.png"/></a></h1>
             <a id="source_link" href="https://www.eformsign.com/jp/index.html">
     
         <svg width="100%" height="100%" viewBox="0 0 92 92" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
@@ -278,15 +161,9 @@
 <section id="addwebhook">
 <span id="id2"></span><h3>Webhookの作成<a class="headerlink" href="#addwebhook" title="Link to this heading"></a></h3>
 <ol class="arabic">
-<li><p>eformsignに代表管理者としてログインし、左側のメニューから <strong>コネクト &gt; [API/Webhook]</strong> ページに移動します。</p>
+<li><p>メニューから <strong>[コネクト] &gt; [API/Webhook]</strong> をクリックして移動し、<strong>[Webhook]</strong> タブを選択して <strong>Webhookの作成</strong> ボタンをクリックします。</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../_images/apikey1.PNG"><img alt="コネクト &gt; API/Webhook メニューの位置" src="../_images/apikey1.PNG" style="width: 700px;" />
-</a>
-</div></blockquote>
-</li>
-<li><p><strong>[Webhook]</strong> タブを選択し、<strong>Webhookの作成</strong> ボタンをクリックします。</p>
-<blockquote>
-<div><a class="reference internal image-reference" href="../_images/webhook2.PNG"><img alt="「Webhookの作成」ボタン" src="../_images/webhook2.PNG" style="width: 700px;" />
+<div><a class="reference internal image-reference" href="../_images/apikey1_1.png"><img alt="コネクト &gt; API/Webhook メニューの位置" src="../_images/apikey1_1.png" style="width: 700px;" />
 </a>
 </div></blockquote>
 </li>
@@ -327,12 +204,12 @@
 </a>
 </div></blockquote>
 </div>
-<ol class="arabic simple" start="5">
+<ol class="arabic simple" start="4">
 <li><p><strong>検証タイプ</strong>を選択します。検証タイプは、 <strong>検証なし、Bearer token、Basic認証、eformsign signature</strong> の中から選択することができます。各検証タイプの説明は、<a class="reference external" href="#webhookauth">Webhookの検証</a>をご確認ください。</p></li>
 </ol>
 <a class="reference internal image-reference" href="../_images/Webhook_add_popup3.png"><img alt="「Webhookの作成」ポップアップ6" src="../_images/Webhook_add_popup3.png" style="width: 500px;" />
 </a>
-<ol class="arabic simple" start="6">
+<ol class="arabic simple" start="5">
 <li><p><strong>登録</strong> ボタンをクリックすると、Webhookが追加されます。 <strong>Webhook管理</strong> リストで追加したWebhookを確認することができます。</p></li>
 </ol>
 <a class="reference internal image-reference" href="../_images/Webhook_add.png"><img alt="Webhookの登録完了" src="../_images/Webhook_add.png" style="width: 700px;" />
@@ -624,7 +501,7 @@ PHP - test.php</li></ul><div class="tab codetab selected" data-id="0">
 <span class="k">use</span> <span class="nx">eformsignECDSA\PublicKey</span><span class="p">;</span>
 
 <span class="nb">define</span><span class="p">(</span><span class="s1">&#39;PUBLIC_KEY&#39;</span><span class="p">,</span> <span class="s1">&#39;発行したpublic keyを入力してください。&#39;</span><span class="p">);</span>
-<span class="o">...</span>
+
 <span class="cm">/*</span>
 <span class="cm"> *  requestでheaderとbodyを読み取ります。</span>
 <span class="cm"> *</span>

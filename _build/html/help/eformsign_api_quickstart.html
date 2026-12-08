@@ -12,10 +12,10 @@
     <link rel="stylesheet" href="../_static/code-tabs.css" type="text/css" />
     <script src="../_static/jquery.js?v=5d32c60e"></script>
     <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../_static/documentation_options.js?v=27a1996f"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
-    <script src="../_static/sphinx_highlight.js?v=4825356b"></script>
-    <script src="../_static/translations.js?v=8bd571c8"></script>
+    <script src="../_static/documentation_options.js?v=cf9a56a3"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4755f45a"></script>
     <script src="../_static/code-tabs.js?v=c983d12e"></script>
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/petite-vue.js"></script>
@@ -28,123 +28,6 @@
 
 <div id="top_nav">
     
-        <div id="notification_banner" data-banner-hiding="temporary" v-show="!permanentlyHidden">
-    <p v-if="visible" id="content"><a href="https://www.eformsign.com/jp/index.html">eformsignへ移動</a></p>
-    <a class="close" href="#" @click.prevent="toggleVisible()">[[ visible ? '&#x25B2; HIDE' : '&#x25BC; SHOW BANNER' ]]</a>
-</div>
-
-<script>
-(function() {
-    const topNav = document.querySelector('#top_nav')
-    const notificationContent = document.querySelector('#notification_banner p#content').innerText
-    const localStorageKey = 'readNotification'
-    const bannerHiding = document.querySelector('#notification_banner').dataset['bannerHiding']
-    const cssVariableName = '--navbarHeight'
-    const rootElement = document.documentElement
-
-    /*************************************************************************/
-    // Local storage for remembering if the user has read the notification.
-
-    function checkAlreadyRead() {
-        return localStorage.getItem(localStorageKey) == notificationContent
-    }
-
-    function setRead() {
-        localStorage.setItem(localStorageKey, notificationContent)
-    }
-
-    function clearRead() {
-        localStorage.removeItem(localStorageKey)
-    }
-
-    const alreadyRead = checkAlreadyRead()
-    const permanentlyHidden = alreadyRead && bannerHiding == 'permanent'
-
-    /*************************************************************************/
-    // Updating a CSS variable so other elements adjust to the nav bar height.
-
-    function updateNavbarHeight() {
-        // Only update it if the delta is significant. Otherwise it causes
-        // unnecessary browser repaints.
-        const documentStyles = getComputedStyle(rootElement)
-        // We store the value in REM, so need to convert to pixels
-        const currentValue = parseFloat(
-            documentStyles.getPropertyValue(cssVariableName)
-        ) * parseFloat(documentStyles.fontSize)
-
-        const newValue = topNav.clientHeight
-
-        if (newValue - 5 > currentValue) {
-            console.log(`Updating ${cssVariableName} - overlapping`)
-            rootElement.style.setProperty(
-                cssVariableName, newValue + "px"
-            );
-        } else if (currentValue - newValue >= 30) {
-            console.log(`Updating ${cssVariableName} - gap too large`)
-            rootElement.style.setProperty(
-                cssVariableName, newValue + "px"
-            );
-        }
-    }
-
-    /*************************************************************************/
-    // After loading the page, and resizing the window, recalculate the nav bar
-    // height.
-
-    if (!permanentlyHidden) {
-        // This height is approximately correct when there's a banner, so
-        // shouldn't require any page reflow:
-        rootElement.style.setProperty(
-            '--navbarHeight', "5.5rem"
-        );
-
-        document.addEventListener("DOMContentLoaded", function() {
-            updateNavbarHeight()
-        });
-
-        var interval = undefined
-
-        window.addEventListener('resize', () => {
-            if (interval) {
-                clearTimeout(interval)
-            }
-            interval = setTimeout(() => {
-                console.log("Finished resizing")
-                updateNavbarHeight()
-            }, 100)
-        })
-    }
-
-    /*************************************************************************/
-
-    PetiteVue.createApp({
-        visible: !alreadyRead,
-        permanentlyHidden: permanentlyHidden,
-        bannerHiding: bannerHiding,
-        $delimiters: ['[[', ']]'],
-        toggleVisible() {
-            this.visible = !this.visible
-
-            if (this.visible) {
-                clearRead()
-            } else {
-                setRead()
-            }
-
-            if (!this.visible && bannerHiding == 'permanent') {
-                this.permanentlyHidden = true
-            }
-
-            // Run this after Vue has had time to update the DOM:
-            setTimeout(
-                updateNavbarHeight,
-                0
-            )
-        }
-    }).mount('#notification_banner')
-})()
-</script>
-    
 
     <nav>
         
@@ -154,7 +37,7 @@
         <p id="toggle_sidebar">
             <a href="#" title="Toggle sidebar">|||</a>
         </p>
-        <h1><a href="../index.html" title="Go to homepage">eformsign API ガイド</a></h1>
+        <h1><a href="../index.html" title="Go to homepage"><img src="../_static/eformsign_API_guide_logo.png"/></a></h1>
             <a id="source_link" href="https://www.eformsign.com/jp/index.html">
     
         <svg width="100%" height="100%" viewBox="0 0 92 92" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
@@ -292,10 +175,10 @@
 <p>本ガイドでは、初回文書作成者がメールで一人に対して文書作成依頼を送信する、簡単なワークフローの設定を行いテンプレートを作成します。</p>
 <ol class="arabic simple">
 <li><p>代表管理者アカウントでeformsignにログインします。</p></li>
-<li><p>メニューからテンプレート管理をクリックして、テンプレート管理ページに移動します。</p></li>
-<li><p>新規テンプレートとなるファイルをアップロードします。</p></li>
+<li><p>メニューから <strong>テンプレート管理</strong>をクリックして移動します。</p></li>
+<li><p>新しいテンプレートを作成するため、<strong>新規テンプレートで作成</strong>をクリックします。</p></li>
 </ol>
-<a class="reference internal image-reference" href="../_images/1_template_list.png"><img alt="テンプレート管理メニュー" src="../_images/1_template_list.png" style="width: 700px;" />
+<a class="reference internal image-reference" href="../_images/1_template_list_1.png"><img alt="テンプレート管理 - 新規テンプレートで作成" src="../_images/1_template_list_1.png" style="width: 700px;" />
 </a>
 <ol class="arabic simple" start="4">
 <li><p><strong>文書参加者</strong> 設定ポップアップで <strong>文書作成の参加者</strong> を設定します。本ガイドでは、初回作成者である <strong>開始</strong>と受信者である <strong>会員</strong>の設定を行います。</p></li>
@@ -321,16 +204,11 @@
 <h3>準備事項2. APIキーの作成<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
 <p>テンプレートを作成したら、次はAPIキーを作成します。</p>
 <ol class="arabic simple">
-<li><p>eformsignにログイン後、 <strong>[コネクト &gt; API/Webhook &gt; APIキー]</strong> ページに移動します。</p></li>
+<li><p>eformsignで <strong>[コネクト &gt; API/Webhook &gt; APIキー]</strong> ページに移動し、画面右側の <strong>APIキーの作成</strong>をクリックします。</p></li>
 </ol>
-<a class="reference internal image-reference" href="../_images/6_generate_apiKey.png"><img alt="API/Webhookメニュー" src="../_images/6_generate_apiKey.png" style="width: 700px;" />
+<a class="reference internal image-reference" href="../_images/apikey-menu.png"><img alt="API/Webhookメニュー" src="../_images/apikey-menu.png" style="width: 700px;" />
 </a>
 <ol class="arabic simple" start="2">
-<li><p>画面右側の <strong>APIキーの作成</strong> ボタンをクリックします。</p></li>
-</ol>
-<a class="reference internal image-reference" href="../_images/7_click_apiKey_button.png"><img alt="APIキーの作成ボタン" src="../_images/7_click_apiKey_button.png" style="width: 700px;" />
-</a>
-<ol class="arabic simple" start="3">
 <li><p><strong>APIキーの作成</strong> ポップアップが表示されたら、 <strong>エイリアス</strong> と <strong>アプリケーション名</strong> を入力、 <strong>検証タイプ</strong> は <strong>Bearer token</strong> を選択し、<strong>値</strong> を入力して <strong>保存</strong> します。</p></li>
 </ol>
 <div class="admonition note">
@@ -341,9 +219,9 @@
 </a>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>検証タイプの詳細については、eformsign APIの使い方ガイドの <a class="reference external" href="https://eformsignkr.github.io/developers/help/eformsign_api.html#api">APIキーの作成と秘密鍵の確認</a> をご参照ください。</p>
+<p>検証タイプの詳細については、eformsign APIの使い方ガイドの <a class="reference external" href="https://eformsignjp.github.io/developers/help/eformsign_api.html#apikey">APIキーの作成と秘密鍵の確認</a> をご参照ください。</p>
 </div>
-<ol class="arabic simple" start="4">
+<ol class="arabic simple" start="3">
 <li><p>作成したAPIキーを確認してコピーします。APIキーはAccessトークンを発行する際に必要です。</p></li>
 </ol>
 <a class="reference internal image-reference" href="../_images/9_check_apiKey_value.png"><img alt="APIキー" src="../_images/9_check_apiKey_value.png" style="width: 700px;" />
@@ -352,18 +230,19 @@
 <section id="access-token-api">
 <h3>準備事項3. Access tokenの発行(APIキー認証)<a class="headerlink" href="#access-token-api" title="Link to this heading"></a></h3>
 <p>APIキーの作成後は、認証をしてAccessトークンを発行する必要があります。 今回のガイドでは、APIテストツールとしてPostmanを使用してAPIキーを認証後、Accessトークンを発行します。</p>
-<p>1. <strong>eformsign API実践ガイド用</strong> をご用意しました。Accessトークン発行と文書の作成・送信のテストを簡単に行うことができます。テストを行うには以下のRun in Postmanボタンをクリックしてください。
-<strong>eformsign API実践ガイド用</strong> Postman collectionは、実践ガイドに必要なAPIのみ対象としています。現在提供中のすべてのAPIを確認するには <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents">Swagger eformsign APIガイド</a> からご確認ください。</p>
+<ol class="arabic simple">
+<li><p>Accessトークンの発行と文書の作成・送信を簡単かつスピーディーにテストできるよう、<strong>eformsign API reference collection</strong>をご用意しました。以下のRun in Postmanボタンをクリックしてください。</p></li>
+</ol>
 <a class="reference external image-reference" href="https://god.gw.postman.com/run-collection/27891557-58257a8f-c07a-4237-af80-15f4b43b04b3?action=collection%2Ffork&amp;source=rip_markdown&amp;collection-url=entityId%3D27891557-58257a8f-c07a-4237-af80-15f4b43b04b3%26entityType%3Dcollection%26workspaceId%3D3cf5d467-c05f-46a3-9995-7bf5a33b5379"><img alt="Run in Postmanボタン" src="../_images/run_in_postman.PNG" style="width: 150px;" />
 </a>
 <ol class="arabic simple" start="2">
 <li><p>上記のボタンをクリックするとログイン画面が表示されます。あらかじめ登録したアカウントでログインしてください。</p></li>
+<li><p>ログイン後、次のような画面が表示されたら <strong>Fork Collection</strong>をクリックします。eformsign API reference collectionをユーザーのworkspaceにforkします。</p></li>
 </ol>
-<p>3.ログイン後、次のような画面が表示されたら <strong>Fork Collection</strong>をクリックします。eformsign API実践ガイド用をユーザーのworkspaceにforkします。</p>
 <a class="reference internal image-reference" href="../_images/fork_collection.PNG"><img alt="Fork collection" src="../_images/fork_collection.PNG" style="width: 700px;" />
 </a>
 <ol class="arabic simple" start="4">
-<li><p>eformsign API実践ガイド用をworkspaceにforkすると、次のような画面が表示されます。</p></li>
+<li><p>eformsign API reference collectionをworkspaceにforkすると、次のような画面が表示されます。</p></li>
 </ol>
 <a class="reference internal image-reference" href="../_images/13_after_folk_postman.png"><img alt="Postman collection" src="../_images/13_after_folk_postman.png" style="width: 700px;" />
 </a>
@@ -424,7 +303,7 @@
 <h3>APIを使った文書の作成・記入依頼<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
 <p>APIキーの認証とAccessトークンの発行が終わり、準備ができました。APIを使用して文書の作成と記入依頼を行います。</p>
 <ol class="arabic">
-<li><p>eformsign API実践ガイド用のdocumentフォルダで、POST新規文書作成(初回作成者が会社メンバー)を選択します。</p>
+<li><p>eformsign API reference collectionのdocumentフォルダで、POST新規文書作成(初回作成者が会社メンバー)を選択します。</p>
 <blockquote>
 <div><div class="admonition important">
 <p class="admonition-title">重要</p>
@@ -518,7 +397,7 @@
 </ol>
 <p>受信者はeformsignで作成された文書をメールで受け取って確認し、eformsignから文書作成依頼を受け、記入・提出すると文書作成は完了です。</p>
 <p>上記のような方法でeformsignの様々なAPIを簡単にテストすることができます。</p>
-<p>eformsign APIに関する詳しい情報は <a class="reference external" href="https://eformsignkr.github.io/developers/help/eformsign_api.html#eformsign-api">eformsign APIの使い方</a> と <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents">Swagger eformsign APIガイド</a> からご確認いただけます。</p>
+<p>eformsign APIに関する詳しい情報は <a class="reference external" href="https://eformsignjp.github.io/developers/help/eformsign_api.html#eformsign-api">eformsign APIの使い方</a> と <a class="reference external" href="https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents">Swagger eformsign APIガイド</a> からご確認いただけます。</p>
 </section>
 </section>
 </section>
