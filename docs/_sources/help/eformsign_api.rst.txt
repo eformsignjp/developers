@@ -559,41 +559,41 @@ Access Token APIに関するより詳しい説明は
    Access Token APIの **Authorize** ボタンにはAPIキー値の入力が必要です。
 
 
-現在提供中の `文書API <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document>`_\ は以下のとおりです。
+現在提供中の `文書API <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents>`_\ は以下のとおりです。
 
 
-``POST``: `文書の新規作成_内部受信者 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents>`_\  - 会社のメンバーがテンプレートから文書を1件作成します。
+``POST``: `文書の新規作成_内部受信者 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-documents>`_\  - 会社のメンバーがテンプレートから文書を1件作成します。
 
-``POST``: `文書の新規作成_外部受信者 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-external>`_\  - 会社のメンバーではないユーザーが文書を1件作成します。
+``POST``: `文書の新規作成_外部受信者 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-documents-external>`_\  - 会社のメンバーではないユーザーが文書を1件作成します。
 (参考： **テンプレート設定 > ワークフロー設定**\ の開始ステップのプロパティで **URLで文書作成を許可**\ にチェックが入っているテンプレートのみ使用できます。)
 
-``POST``: `文書の一括作成 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-forms-mass_documents%3Ftemplate_id%3D-form_id>`_\  - 会社のメンバーのアカウントで、1つのテンプレートから文書を複数件一括作成します。
+``POST``: `文書の一括作成 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-forms-mass_documents%3Ftemplate_id%3D-form_id>`_\  - 会社のメンバーのアカウントで、1つのテンプレートから文書を複数件一括作成します。
 
-``POST``: `文書の一括作成_複数テンプレート <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-forms%2Fmass_multi_documents>`_\  - メンバーのアカウントで、複数のテンプレートから文書を一括作成するAPIです。
+``POST``: `文書の一括作成_複数テンプレート <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-forms-mass_multi_documents>`_\  - メンバーのアカウントで、複数のテンプレートから文書を一括作成するAPIです。
 
-``POST``: `文書の再依頼 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-document_id-re_request_outsider>`_\  - 受信者に依頼済みの文書を再度依頼するAPIです。
+``POST``: `文書の再依頼 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-documents-document_id-re_request_outsider>`_\  - 受信者に依頼済みの文書を再度依頼するAPIです。
 
-``GET``: `文書情報の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID>`_\  - 特定の文書の一般情報、詳細情報、履歴、進行状況などを照会します。
+``GET``: `文書情報の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/get-api-documents-DOCUMENT_ID>`_\  - 特定の文書の一般情報、詳細情報、履歴、進行状況などを照会します。
 
-``GET``: `文書ファイルのダウンロード_文書PDFおよび監査証跡証明書 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID-download_files>`_\  - 文書ファイルおよび監査証跡証明書ファイルをPDF形式でダウンロードします。
+``GET``: `文書ファイルのダウンロード_文書PDFおよび監査証跡証明書 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/get-api-documents-DOCUMENT_ID-download_files>`_\  - 文書ファイルおよび監査証跡証明書ファイルをPDF形式でダウンロードします。
 
-``GET``: `添付ファイルのダウンロード <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents-DOCUMENT_ID-download_attach_files>`_\  - 文書に添付されたファイルをダウンロードします。
+``GET``: `添付ファイルのダウンロード <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/get-api-documents-DOCUMENT_ID-download_attach_files>`_\  - 文書に添付されたファイルをダウンロードします。
 
-``GET``: `文書リストの照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-documents>`_\  - 文書トレイの文書リストを照会し、各文書の一般情報、詳細情報、履歴、進行状況などを確認できるAPIです。
+``GET``: `文書リストの照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/get-api-documents>`_\  - 文書トレイの文書リストを照会し、各文書の一般情報、詳細情報、履歴、進行状況などを確認できるAPIです。
 
-``POST``: `文書リストの照会(POST) <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-list-documents>`_\  - 文書トレイの文書リストを照会し、各文書の一般情報、詳細情報、履歴、進行状況などを確認できるAPIです。
+``POST``: `文書リストの照会(POST) <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-list-documents>`_\  - 文書トレイの文書リストを照会し、各文書の一般情報、詳細情報、履歴、進行状況などを確認できるAPIです。
 
-``DELETE``: `文書の削除 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/delete-api-documents>`_\  - 文書を削除するAPIです。
+``DELETE``: `文書の削除 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/delete-api-documents>`_\  - 文書を削除するAPIです。
 
-``DELETE``: `文書の無効化 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents-cancel>`_\  - 文書を無効化するAPIです。
+``DELETE``: `文書の無効化 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-documents-cancel>`_\  - 文書を無効化するAPIです。
 
-``POST``: `利用状況の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/get-api-companies-COMPANY_ID-use_status>`_\  - 期間(年/月)ごとの利用状況を照会するAPIです。
+``POST``: `利用状況の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/get-api-companies-COMPANY_ID-use_status>`_\  - 期間(年/月)ごとの利用状況を照会するAPIです。
 
-``POST``: `内部受信者の差戻し <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-document-DOCUMENT_ID-decline>`_\  - 文書を差戻し、前の状態に戻すAPIです。
+``POST``: `内部受信者の差戻し <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-document-DOCUMENT_ID-decline>`_\  - 文書を差戻し、前の状態に戻すAPIです。
 
-``POST``: `外部受信者の差戻し <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-document-DOCUMENT_ID-external_decline>`_\  - 文書を差戻し、前の状態に戻すAPIです。
+``POST``: `外部受信者の差戻し <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-document-DOCUMENT_ID-external_decline>`_\  - 文書を差戻し、前の状態に戻すAPIです。
 
-``POST``: `PDF圧縮API <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-optimize>`_\  - PDFファイルをリクエストする際、ファイルを圧縮するAPIです。
+``POST``: `PDF圧縮API <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-optimize>`_\  - PDFファイルをリクエストする際、ファイルを圧縮するAPIです。
 
 ``POST``: `文書コンポーネント情報の照会 <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-documents-DOCUMENT_ID-document_component>`_\  - 文書で使用されているコンポーネントリストの情報を照会するAPIです。
 
@@ -629,7 +629,7 @@ APIを使用してメンバーとグループを管理することができま�
 
 .. caution:: 
 
-   本文書のAPIを使用するには、Access Tokenの取得が必要です。`Access Token API <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0_auth>`_\ で取得した Access Tokenを `こちら <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/>`__\ にある **Authorize** ボタン (|image4|) を押して登録してください。 
+   本文書のAPIを使用するには、Access Tokenの取得が必要です。`Access Token API <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/token/post-api_auth-access_token>`_\ で取得した Access Tokenを `こちら <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/>`__\ にある **Authorize** ボタン (|image4|) を押して登録してください。 
 
 
 .. note:: 

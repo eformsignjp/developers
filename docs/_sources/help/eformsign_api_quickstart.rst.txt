@@ -252,7 +252,7 @@ APIキーの認証とAccessトークンの発行が終わり、準備ができ�
 
 4. ここまででAPIで文書を作成して送信する準備はほぼ完了しました。ですが、その前に最後にやるべきことがあります。文書を送信する前に、文書名、受信者情報、ワークフロー情報、そして初回作成者が入力するフィールドIDと値などの文書情報を入力する必要があります。
 
-   該当情報はBodyタブからJSON形式で入力します。実践用にはサンプルとしてほぼ全てのデータが入力されています。ユーザーの文書情報に合わせてデータを修正することができます。文書情報の全てのスキーマ(schema)は `Swagger <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/token/post-api_auth-refresh_token>`_ からご確認いただけます。
+   該当情報はBodyタブからJSON形式で入力します。実践用にはサンプルとしてほぼ全てのデータが入力されています。ユーザーの文書情報に合わせてデータを修正することができます。文書情報の全てのスキーマ(schema)は `Swagger <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-documents>`_ からご確認いただけます。
 
     .. image:: resources/20_run_api_newdocument_requestBody.png
         :width: 700
@@ -330,4 +330,4 @@ APIキーの認証とAccessトークンの発行が終わり、準備ができ�
 
 上記のような方法でeformsignの様々なAPIを簡単にテストすることができます。
 
-eformsign APIに関する詳しい情報は `eformsign APIの使い方 <https://eformsignjp.github.io/developers/help/eformsign_api.html#eformsign-api>`_ と `Swagger eformsign APIガイド <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/document/post-api-documents>`_ からご確認いただけます。
+eformsign APIに関する詳しい情報は `eformsign APIの使い方 <https://eformsignjp.github.io/developers/help/eformsign_api.html#eformsign-api>`_ と `Swagger eformsign APIガイド <https://app.swaggerhub.com/apis-docs/eformsign_api.jp/eformsign_API_2.0/2.0#/documents/post-api-documents>`_ からご確認いただけます。
